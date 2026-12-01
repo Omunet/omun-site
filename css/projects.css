@@ -106,6 +106,38 @@ a.project-tile:focus-visible {
   color: var(--muted);
 }
 
+/* La Caverne only: copper seal on a turquoise disc.
+   The square tile stays the same black card as the others.
+   The seal artwork is a transparent centre, so the disc shows through. */
+.project-tile.is-caverne .project-logo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  height: 100%;
+  aspect-ratio: 1;
+  max-width: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #30D5C8;
+}
+
+.project-tile.is-caverne .project-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(168deg, #E8B07A 0%, #B87333 22%, #7A441C 55%, #A8602A 100%);
+  -webkit-mask: url("/assets/logos/la-caverne.png") center / contain no-repeat;
+  mask: url("/assets/logos/la-caverne.png") center / contain no-repeat;
+}
+
+.project-tile.is-caverne .project-logo img {
+  opacity: 0;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

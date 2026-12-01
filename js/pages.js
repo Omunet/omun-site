@@ -8,6 +8,9 @@
      logo  path under /assets/logos/. Leave it out and the tile shows the
            provisional mark until the logo file is added.
      alt   what the logo shows
+     tileClass  optional class for that tile only
+     byPage    optional logo and alt for one page, when Supporting
+               and Branding show different artwork for the same entity
 
    Tile labels come from OMUN.copy (js/config.js), so the new-tab note
    follows the chosen language. */
@@ -31,12 +34,14 @@
       name: "La Caverne d'Art & Miss",
       href: "https://caverneartemiss.com",
       logo: "/assets/logos/la-caverne.png",
-      alt: "La Caverne d'Art & Miss logo: a round seal with a bow and arrow"
+      alt: "La Caverne d'Art & Miss logo: a copper round seal with a bow and arrow",
+      tileClass: "is-caverne"
     },
     empsports: {
       name: "EMPsports",
-      href: "https://www.instagram.com/empsports/"
-      /* logo: waiting for the file (red heartbeat mark) */
+      href: "https://www.instagram.com/empsports/",
+      logo: "/assets/logos/empsports.webp",
+      alt: "EMPsports logo: a red heartbeat line through a broken circle"
     },
     dspandemonium: {
       name: "dspandemonium",
@@ -58,8 +63,14 @@
     sentromRetreats: {
       name: "Sentrom Retreats",
       href: "https://www.sentromretreats.com",
-      logo: "/assets/logos/sentrom-retreats.png",
-      alt: "Sentrom Retreats logo: green outlined lettering, Sanctuary of the Wicked"
+      logo: "/assets/logos/sentrom-retreats.webp",
+      alt: "Sentrom Retreats logo: a purple circle, a gold tree and a standing figure reflected below, with the words Sentrom Retreats",
+      byPage: {
+        branding: {
+          logo: "/assets/logos/sentrom-retreats-rope.webp",
+          alt: "Sentrom Retreats logo: a purple circle, a gold tree and a standing figure wrapped in rope, reflected below, with the words Sentrom Retreats"
+        }
+      }
     },
     omun: {
       name: "Omun",
@@ -69,13 +80,15 @@
     },
     redfine: {
       name: "Redfine",
-      href: "https://archmaje.com/redfine/"
-      /* logo: waiting for the file (full logo with REDFINE wordmark) */
+      href: "https://archmaje.com/redfine/",
+      logo: "/assets/logos/redfine.webp",
+      alt: "Redfine logo: a red molecule mark"
     },
     bluefoxsounds: {
       name: "Bluefoxsounds",
-      href: "https://www.instagram.com/bluefoxsounds/"
-      /* logo: waiting for the file (full logo with wordmark) */
+      href: "https://www.instagram.com/bluefoxsounds/",
+      logo: "/assets/logos/bluefoxsounds.webp",
+      alt: "Blue Fox Sounds logo: a blue fox head beside a red bass clef, with the words Blue Fox Sounds"
     }
   };
 
@@ -109,14 +122,16 @@
     PAGES[page].forEach(function (key) {
       var e = ENTITIES[key];
       if (!e) return;
-      var pending = !e.logo;
-      var logo = e.logo || "/assets/logos/placeholder.svg";
-      var alt = pending ? (t["tile.placeholderAlt"] || "") : e.alt;
+      var art = (e.byPage && e.byPage[page]) || e;
+      var pending = !art.logo;
+      var logo = art.logo || "/assets/logos/placeholder.svg";
+      var alt = pending ? (t["tile.placeholderAlt"] || "") : art.alt;
       var img = '<img src="' + esc(logo) + '" alt="' + esc(alt) + '"' +
         (pending ? ' width="80" height="80" class="project-mark"' : "") + ">";
       var body = '<span class="project-logo">' + img + "</span>" +
         '<span class="project-copy"><span class="project-name">' + esc(e.name) + "</span></span>";
-      var cls = "project-tile" + (pending ? " is-pending" : "");
+      var cls = "project-tile" + (pending ? " is-pending" : "") +
+        (e.tileClass ? " " + e.tileClass : "");
       var href = e.href || "";
       if (href.indexOf("https://") === 0) {
         html += '<li><a class="' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
