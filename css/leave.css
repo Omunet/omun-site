@@ -1,0 +1,117 @@
+/* Leave-site dropdown. Same panel as the language menu:
+   #16121c, cream type, Cinzel, blood-red focus. No overlay. */
+
+.leave-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: max-content;
+  min-width: min(13.5rem, calc(100vw - 1rem));
+  max-width: calc(100vw - 1rem);
+  margin: 0;
+  padding: 0.3rem;
+  background: #16121c;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  font-family: var(--font);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.leave-root[hidden] {
+  display: none;
+}
+
+.leave-caret {
+  position: absolute;
+  top: -6px;
+  left: 16px;
+  width: 11px;
+  height: 11px;
+  background: #16121c;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+
+.leave-host {
+  margin: 0;
+  padding: 0.35rem 0.7rem 0.4rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.leave-menu {
+  display: flex;
+  flex-direction: column;
+  margin: 0.15rem 0 0;
+  padding: 0.15rem 0 0;
+  border-top: 1px solid var(--line);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.leave-item {
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.leave-item:hover,
+.leave-item:focus {
+  background: var(--hover);
+}
+
+.leave-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.leave-root.is-open {
+  animation: leave-drop 0.18s ease;
+}
+
+@keyframes leave-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leave-root.is-open {
+    animation: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .leave-item {
+    min-height: 2.75rem;
+  }
+}
+
+@media print {
+  .leave-root {
+    display: none !important;
+  }
+}
