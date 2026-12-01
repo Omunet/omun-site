@@ -6,7 +6,10 @@
      name  shown in capitals under the logo
      href  https URL (opens in a new tab) or "/" for the Omun home page
      logo  path under /assets/logos/. Leave it out and the tile shows the
-           provisional mark until the logo file is added.
+           provisional mark until the logo file is added. This is the
+           full file, used when the logo is shown large.
+     tile  optional smaller sources for the grid, when the full file
+           is too heavy for a tile.
      alt   what the logo shows
      tileClass  optional class for that tile only
      byPage    optional logo and alt for one page, when Supporting
@@ -63,13 +66,18 @@
     sentromRetreats: {
       name: "Sentrom Retreats",
       href: "https://www.sentromretreats.com",
-      logo: "/assets/logos/sentrom-retreats.webp",
-      alt: "Sentrom Retreats logo: a purple circle, a gold tree and a standing figure reflected below, with the words Sentrom Retreats",
-      byPage: {
-        branding: {
-          logo: "/assets/logos/sentrom-retreats-rope.webp",
-          alt: "Sentrom Retreats logo: a purple circle, a gold tree and a standing figure wrapped in rope, reflected below, with the words Sentrom Retreats"
-        }
+      /* Full logo. Tiles use the rasters: 256px on phones, 800px WebP
+         (PNG if WebP is missing) from tablet width up. */
+      logo: "/assets/logos/sentrom-logo.svg",
+      alt: "Sentrom Retreats logo: a purple circle with a gold tree, a standing figure reflected below, and the words Sentrom Retreats",
+      tile: {
+        src: "/assets/logos/sentrom-logo-256.png",
+        width: 234,
+        height: 256,
+        sources: [
+          { type: "image/webp", media: "(min-width: 540px)", srcset: "/assets/logos/sentrom-logo-800.webp" },
+          { type: "image/png", media: "(min-width: 540px)", srcset: "/assets/logos/sentrom-logo-800.png" }
+        ]
       }
     },
     omun: {
@@ -123,11 +131,21 @@
       var e = ENTITIES[key];
       if (!e) return;
       var art = (e.byPage && e.byPage[page]) || e;
-      var pending = !art.logo;
-      var logo = art.logo || "/assets/logos/placeholder.svg";
+      var pending = !art.logo && !(art.tile && art.tile.src);
       var alt = pending ? (t["tile.placeholderAlt"] || "") : art.alt;
-      var img = '<img src="' + esc(logo) + '" alt="' + esc(alt) + '"' +
-        (pending ? ' width="80" height="80" class="project-mark"' : "") + ">";
+      var img;
+      if (pending) {
+        img = '<img src="/assets/logos/placeholder.svg" alt="' + esc(alt) + '" width="80" height="80" class="project-mark">';
+      } else if (art.tile && art.tile.src) {
+        img = "<picture>";
+        (art.tile.sources || []).forEach(function (source) {
+          img += '<source type="' + esc(source.type) + '" media="' + esc(source.media) + '" srcset="' + esc(source.srcset) + '">';
+        });
+        img += '<img src="' + esc(art.tile.src) + '" alt="' + esc(alt) + '" width="' + esc(art.tile.width || "") + '" height="' + esc(art.tile.height || "") + '">';
+        img += "</picture>";
+      } else {
+        img = '<img src="' + esc(art.logo) + '" alt="' + esc(alt) + '">';
+      }
       var body = '<span class="project-logo">' + img + "</span>" +
         '<span class="project-copy"><span class="project-name">' + esc(e.name) + "</span></span>";
       var cls = "project-tile" + (pending ? " is-pending" : "") +

@@ -69,6 +69,12 @@ a.project-tile:focus-visible {
   min-height: 0;
 }
 
+.project-logo picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
 .project-logo img {
   position: absolute;
   inset: 0;
