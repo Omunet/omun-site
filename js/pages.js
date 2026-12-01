@@ -60,8 +60,9 @@
     },
     oasys: {
       name: "Oasys",
-      href: "https://www.instagram.com/oasys.barcelona/"
-      /* logo: not found, waiting for the file */
+      href: "https://www.instagram.com/oasys.barcelona/",
+      logo: "/assets/logos/oasys.jpg",
+      alt: "Oasys profile image: the word OASYS in white over pink and blue neon lines"
     },
     sentromRetreats: {
       name: "Sentrom Retreats",
