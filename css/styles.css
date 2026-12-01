@@ -186,6 +186,10 @@ video {
   color: var(--text);
 }
 
+.icon-nav a[aria-current="page"] {
+  color: var(--text);
+}
+
 .lang {
   position: relative;
 }

@@ -64,4 +64,100 @@
     <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/privacy/"/>
   </url>
+  <url>
+    <loc>https://omun.net/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/projects/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/projects/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/projects/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/fr/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/projects/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/projects/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/projects/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/es/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/projects/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/projects/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/projects/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/ca/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/projects/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/projects/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/projects/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/supporting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/supporting/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/fr/supporting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/supporting/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/es/supporting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/supporting/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/ca/supporting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/supporting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/supporting/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/branding/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/branding/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/branding/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/branding/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/branding/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/branding/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/fr/branding/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/branding/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/branding/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/branding/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/branding/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/branding/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/es/branding/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/branding/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/branding/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/branding/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/branding/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/branding/"/>
+  </url>
+  <url>
+    <loc>https://omun.net/ca/branding/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://omun.net/branding/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://omun.net/fr/branding/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://omun.net/es/branding/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://omun.net/ca/branding/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://omun.net/branding/"/>
+  </url>
 </urlset>

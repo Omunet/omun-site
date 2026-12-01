@@ -21,6 +21,8 @@
     home: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 11.2 12 4.2l8 7V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1v-8.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>',
     projects: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.2 4.4 19.6 9.8 16.8 12.6 11.4 7.2 14.2 4.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M11.1 7.5 5.4 13.2a2 2 0 0 0 0 2.8l.3.3M7.6 15.4 4.2 18.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>',
     events: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M4 10h16M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>',
+    supporting: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 20.2s-7.4-4.6-7.4-10.3a4.2 4.2 0 0 1 7.4-2.7 4.2 4.2 0 0 1 7.4 2.7c0 5.7-7.4 10.3-7.4 10.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>',
+    branding: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3.6 6.6 10.6l2.5 6.9h5.8l2.5-6.9L12 3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M12 11.6V9.4M9.1 17.5 8 20.4h8l-1.1-2.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="12" cy="12.6" r="1" fill="currentColor"></circle></svg>',
     info: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 11v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="12" cy="8.1" r="0.9" fill="currentColor"></circle></svg>'
   };
 
@@ -75,18 +77,31 @@
     return ICONS[name] || ICONS.info;
   }
 
+  /* A menu item can carry path instead of url. The path is placed under the
+     chosen language (/fr/projects/ for French), and the item for the page
+     being shown gets aria-current. */
+  function langPrefix() {
+    return lang === "en" ? "" : "/" + lang;
+  }
+
+  function samePath(a, b) {
+    return a.replace(/index\.html$/, "") === b.replace(/index\.html$/, "");
+  }
+
   function fillSlot(list, items, kind) {
     if (!list) return;
     list.replaceChildren();
     (items || []).forEach(function (item) {
-      if (!item || !item.url) return;
+      if (!item || !(item.url || item.path)) return;
+      var url = item.path ? langPrefix() + item.path : item.url;
       var li = document.createElement("li");
       var a = document.createElement("a");
-      var label = item.name || text(item.labelKey) || item.labelKey || item.url;
-      a.href = item.url;
+      var label = item.name || text(item.labelKey) || item.labelKey || url;
+      a.href = url;
       a.setAttribute("aria-label", label);
       if (kind === "menu") a.title = label;
-      if (/^https?:/i.test(item.url)) {
+      if (item.path && samePath(location.pathname, url)) a.setAttribute("aria-current", "page");
+      if (/^https?:/i.test(url)) {
         a.target = "_blank";
         a.rel = "noopener noreferrer";
       }

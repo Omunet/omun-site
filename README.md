@@ -10,6 +10,14 @@ English is the default at `/`. French, Spanish, and Catalan are `/fr/`, `/es/`, 
 
 Choosing a language stores `omun-lang` in `localStorage`. A later visit to `/` opens that language. A direct link to `/fr/`, `/es/`, or `/ca/` stays on the language in the URL.
 
+## Projects, Supporting and Branding
+
+`/projects/`, `/supporting/` and `/branding/` exist in all four languages (`/fr/projects/` and so on). They are the Spectrum Patronum tile grid: a square tile per entity with its full logo and name. The tiles live in `js/pages.js`: add the entity to `ENTITIES` and list its key under the page in `PAGES`. A tile with no `logo` shows a provisional mark until the file is added to `assets/logos/`. Logo files go in `assets/logos/`.
+
+`tools/gen-pages.py` rewrites the twelve page shells and the sitemap entries from the language privacy pages. Run it only when a shell, title or the page list changes.
+
+The header icons come from `menu` in `js/config.js`. An item with `path` follows the chosen language. The homepage has no text menu under the logo; Home is only the house icon in the header.
+
 ## Header
 
 The fixed header follows the Spectrum Patronum pattern: social icons on the left, an icon menu in the centre, and the language globe on the right. The centre holds the contact button. Social icons and any further menu icons are filled from lists in `js/config.js`:
