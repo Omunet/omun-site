@@ -46,18 +46,6 @@
       logo: "/assets/logos/empsports.webp",
       alt: "EMPsports logo: a red heartbeat line through a broken circle"
     },
-    dspandemonium: {
-      name: "dspandemonium",
-      href: "https://www.instagram.com/dspandemonium/",
-      logo: "/assets/logos/dspandemonium.jpg",
-      alt: "dspandemonium profile image: a metallic question mark in flames"
-    },
-    inframundio: {
-      name: "Inframundio",
-      href: "https://www.instagram.com/inframundio/",
-      logo: "/assets/logos/inframundio.jpg",
-      alt: "Inframundio profile image: the word Inframundio in red over a crescent figure"
-    },
     oasys: {
       name: "Oasys",
       href: "https://www.instagram.com/oasys.barcelona/",
@@ -103,7 +91,7 @@
 
   var PAGES = {
     projects: ["spectrumPatronum", "archmaje"],
-    supporting: ["laCaverne", "empsports", "dspandemonium", "inframundio", "oasys", "sentromRetreats"],
+    supporting: ["laCaverne", "empsports", "oasys", "sentromRetreats"],
     branding: ["archmaje", "empsports", "laCaverne", "omun", "redfine", "bluefoxsounds", "sentromRetreats"]
   };
 
